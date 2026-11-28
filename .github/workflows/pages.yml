@@ -1,0 +1,43 @@
+name: Deploy LAST ZONE 3D STUDIO frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'LAST-ZONE-3D-STUDIO-source.zip'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project and prepare static frontend
+        run: |
+          test -f LAST-ZONE-3D-STUDIO-source.zip
+          unzip -q LAST-ZONE-3D-STUDIO-source.zip -d extracted
+          mkdir -p public
+          cp -R extracted/last-zone-3d-studio/frontend/. public/
+          touch public/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
