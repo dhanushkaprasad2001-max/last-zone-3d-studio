@@ -1,0 +1,7 @@
+name = "last-zone-file-hub-api"
+main = "src/index.js"
+compatibility_date = "2026-12-05"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "last-zone-file-hub"
