@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'LAST-ZONE-3D-STUDIO-source.zip'
+      - 'file-hub/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -26,8 +27,9 @@ jobs:
         run: |
           test -f LAST-ZONE-3D-STUDIO-source.zip
           unzip -q LAST-ZONE-3D-STUDIO-source.zip -d extracted
-          mkdir -p public
+          mkdir -p public public/file-hub
           cp -R extracted/last-zone-3d-studio/frontend/. public/
+          cp -R file-hub/. public/file-hub/
           touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
